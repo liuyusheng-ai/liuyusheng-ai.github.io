@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" class="lite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#dcebf7">
+  <meta name="robots" content="noindex">
+  <title>页面不存在 — 刘雨生</title>
+  <meta name="description" content="这个地址没有对应的页面。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d8eeff'/%3E%3Cpath d='M16 3C13 9 6 15 6 20a10 10 0 0 0 20 0C26 15 19 9 16 3Z' fill='%233d8bff'/%3E%3Cpath d='M10 21Q9 16 16 10Q13 18 16 26Q11 26 10 21Z' fill='%238fd3ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    /* 404：复用主站样式（简洁模式），不加载序列帧和脚本 */
+    .lost-drop {
+      width: min(78%, 48vh);
+      height: auto;
+      padding: 11%;
+      border-radius: 50%;
+      background: linear-gradient(#eaf5ff, #c1dcf7);
+      outline: 1px solid #6992b878;
+      outline-offset: 9px;
+    }
+    .notfound h1 { font-size: clamp(56px, 7.4vw, 150px); }
+    .notfound .motto { max-width: 30em; }
+    .notfound .jump .icon { transform: rotate(90deg); }
+    @media (max-width: 760px) {
+      .lost-drop { width: auto; height: 90%; padding: 4svh; }
+      .notfound h1 { font-size: clamp(52px, 15vw, 84px); }
+    }
+  </style>
+</head>
+<body class="notfound">
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5H19V19"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
+    <defs>
+      <linearGradient id="pool" x2=".18" y2="1">
+        <stop stop-color="#83b5ef"/><stop offset=".49" stop-color="#ecfbff"/><stop offset=".59" stop-color="#8fbde9"/>
+        <stop offset=".615" stop-color="#325b91"/><stop offset=".65" stop-color="#dcf8ff"/>
+        <stop offset=".85" stop-color="#fafdff"/><stop offset=".96" stop-color="#72b3ec"/><stop offset="1" stop-color="#1a4475"/>
+      </linearGradient>
+      <radialGradient id="meniscus" cx=".52" cy=".58" r=".51">
+        <stop offset=".52" stop-color="#fff" stop-opacity="0"/><stop offset=".81" stop-color="#dcf4ff" stop-opacity=".4"/>
+        <stop offset=".91" stop-color="#327ac7" stop-opacity=".72"/><stop offset=".965" stop-color="#f4fcff"/><stop offset="1" stop-color="#628cba"/>
+      </radialGradient>
+      <path id="outline" d="M100 9 C92 34 48 82 48 118 A52 50 0 0 0 152 118 C152 82 108 34 100 9Z"/>
+      <g id="ripples" fill="none" stroke="#669bd3" stroke-width=".65">
+        <ellipse cx="100" cy="183" rx="42" ry="4"/><ellipse cx="100" cy="184" rx="66" ry="8" opacity=".6"/>
+        <ellipse cx="100" cy="185" rx="94" ry="13" opacity=".3"/>
+      </g>
+      <g id="rain">
+        <use href="#ripples"/><use href="#outline" fill="url(#pool)"/><use href="#outline" fill="url(#meniscus)"/>
+        <path d="M90 43 Q49 102 63 119 Q62 94 90 43 M147 111 Q144 159 94 164 Q139 169 147 111" fill="white"/>
+      </g>
+    </defs>
+  </svg>
+  <header class="topbar">
+    <a class="wordmark" href="/" aria-label="LYS · 返回首页">LYS<i></i></a>
+    <a class="contact-button" href="/#contact">联系我 <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+  </header>
+  <main>
+    <section class="scene hero" id="home" aria-labelledby="title">
+      <div class="stage" aria-hidden="true"><svg class="lost-drop" viewBox="0 0 200 200"><use href="#rain"/></svg></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal"></span>404 <i></i> 页面不存在</p>
+        <h1 id="title">没有找到</h1>
+        <p class="motto">这个地址没有对应的页面，可能是输错了，或者页面已经移动。可以回到首页，从项目案例看起。</p>
+        <div class="hero-links">
+          <a class="jump" href="/"><span class="arrow"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span>回到首页</a>
+          <a class="plain-link" href="/#projects">查看项目<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
