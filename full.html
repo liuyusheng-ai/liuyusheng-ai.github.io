@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN" class="lite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#dcebf7">
+  <title>刘雨生 — AI Agent / 大模型应用开发</title>
+  <meta name="description" content="刘雨生，北京建筑大学人工智能专业 2027 届本科生。我做能上线、可评测、有安全边界的 Agent 系统。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="刘雨生 — AI Agent / 大模型应用开发">
+  <meta property="og:description" content="我做能上线、可评测、有安全边界的 Agent 系统。">
+  <meta property="og:url" content="https://liuyusheng-ai.github.io/full.html">
+  <meta property="og:image" content="https://liuyusheng-ai.github.io/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="一滴透明的水滴悬在平静的蓝色水面上方，水面有细小的涟漪和倒影。">
+  <meta property="og:site_name" content="刘雨生">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="canonical" href="https://liuyusheng-ai.github.io/full.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d8eeff'/%3E%3Cpath d='M16 3C13 9 6 15 6 20a10 10 0 0 0 20 0C26 15 19 9 16 3Z' fill='%233d8bff'/%3E%3Cpath d='M10 21Q9 16 16 10Q13 18 16 26Q11 26 10 21Z' fill='%238fd3ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5H19V19"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 1 10 5.5v11L12 23 2 17.5v-11Zm0 22V12L2 6.5M12 12l10-5.5M7 4l10 5.5"/></symbol>
+    <symbol id="flat" viewBox="0 0 24 24"><path d="M2 5h20M2 12h14M2 19h20"/></symbol>
+    <!-- 开场水滴轮廓，供加载幕布复用。 -->
+    <defs><path id="outline" d="M100 9 C92 34 48 82 48 118 A52 50 0 0 0 152 118 C152 82 108 34 100 9Z"/></defs>
+  </svg>
+  <a class="skip" href="#projects">跳到项目案例</a>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="intro" hidden aria-hidden="true">
+    <div class="loader-mark">EASON</div>
+    <svg class="seed" viewBox="40 4 120 164"><use href="#outline"/></svg>
+    <div class="load-value">000</div>
+    <div class="load-line"></div>
+  </div>
+  <header class="topbar">
+    <a class="wordmark" href="#home" aria-label="Eason · 返回首页">EASON<i></i></a>
+    <a class="contact-button" href="#contact">联系我 <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+    <button class="menu-button" aria-expanded="false" aria-controls="menu" aria-label="打开菜单" hidden><i></i><i></i></button>
+  </header>
+  <nav id="menu" aria-label="章节菜单" hidden>
+    <div class="menu-inner">
+      <a href="#intro" class="restart"><small>01</small>播放开场</a>
+      <a href="#home"><small>02</small>个人简介</a>
+      <a href="#manifesto"><small>03</small>开发宣言</a>
+      <a href="#metrics"><small>04</small>关键数字</a>
+      <a href="#projects"><small>05</small>肉牛养殖智能辅助系统</a>
+      <a href="#report"><small>06</small>多角色行业研究报告</a>
+      <a href="#sql"><small>07</small>自然语言数据分析</a>
+      <a href="#research"><small>08</small>上市公司研究系统</a>
+      <a href="#experience"><small>09</small>经历与技能</a>
+      <a href="#contact"><small>10</small>联系我</a>
+    </div>
+  </nav>
+  <aside class="hud" aria-hidden="true">
+    <span class="hud-number">02</span>
+    <span class="hud-track"><i></i></span>
+    <span class="hud-total">10</span>
+    <span class="hud-title">个人简介</span>
+  </aside>
+  <button type="button" id="mode" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#flat"/></svg>
+    <span>简洁模式</span>
+  </button>
+  <div id="notice" role="status" hidden></div>
+  <div id="cursor" aria-hidden="true"><i></i><b></b></div>
+
+  <main>
+    <!-- 简洁模式按需加载本地 WebP 裁图，首尾共用雨滴。沉浸模式在画布上播放序列。 -->
+    <section class="scene hero" id="home" data-label="个人简介" aria-labelledby="name">
+      <div class="stage" aria-hidden="true"><img class="still" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/stills/rain.webp"></div>
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="signal"></span>北京建筑大学 <i></i> 人工智能 <i></i> 2027 届</p>
+        <h1 id="name" class="reveal">刘雨生</h1>
+        <p class="role reveal"><span>AI Agent</span> <b>/</b> 大模型应用开发</p>
+        <p class="motto reveal">我做能<em>上线</em>、可<em>评测</em>、<span>有<em>安全边界</em>的 Agent 系统。</span></p>
+        <div class="hero-links reveal">
+          <a class="jump" href="#projects"><span class="arrow"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span>查看项目</a>
+          <a class="plain-link" href="https://github.com/liuyusheng-ai" rel="noopener noreferrer" target="_blank">GitHub<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#manifesto" aria-label="向下滚动至开发宣言"><i></i>向下滚动</a>
+    </section>
+
+    <section class="scene manifesto" id="manifesto" data-label="开发宣言" aria-label="开发宣言">
+      <div class="stage" aria-hidden="true"></div>
+      <p>
+        <span class="reveal">我做能<em>上线</em>、可<em>评测</em>、</span>
+        <span class="reveal">有<em>安全边界<svg viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true"><path d="M3 27Q206 -8 387 11"/></svg></em>的</span>
+        <span class="reveal">Agent 系统。</span>
+      </p>
+    </section>
+
+    <section class="scene metrics" id="metrics" data-label="关键数字" aria-labelledby="metrics-title">
+      <div class="stage" aria-hidden="true"><img class="still" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/stills/calibre.webp"></div>
+      <div class="metric-copy">
+        <h2 id="metrics-title" class="reveal">关键<em>数字</em></h2>
+        <div class="numbers">
+          <article>
+            <h3>肉牛养殖智能辅助系统</h3>
+            <div class="metric">
+              <strong>444 <small>份</small></strong>
+              <p>知识库资料入库</p>
+            </div>
+            <div class="metric">
+              <strong>22/22</strong>
+              <p>高风险问题拦截</p>
+            </div>
+            <div class="metric">
+              <strong>98.3%</strong>
+              <p>真实模型评测 60 条用例整体通过率（59/60）</p>
+            </div>
+            <div class="metric">
+              <strong>1400+</strong>
+              <p>后端自动化测试<br>前端自动化测试 180+ 项</p>
+            </div>
+          </article>
+          <article>
+            <h3>多角色行业研究报告 Agent</h3>
+            <div class="metric">
+              <strong>99%</strong>
+              <p>引用忠实度</p>
+            </div>
+          </article>
+          <article>
+            <h3>Text-to-SQL Agent</h3>
+            <div class="metric">
+              <strong>52/52</strong>
+              <p>对抗用例拦截<br>BIRD 500 条标准 SQL <span class="phrase">误拦截 0 条</span></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene case" id="projects" data-label="肉牛养殖" aria-labelledby="cattle-title">
+      <div class="stage" aria-hidden="true"><img class="still" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/stills/barrel.webp"></div>
+      <div class="copy">
+        <p class="eyebrow reveal">实习项目 <i></i> 2026.04 – 2026.12 <span class="status">已交付</span></p>
+        <h2 id="cattle-title"><span class="reveal">肉牛养殖</span><span class="reveal"><em>智能辅助</em>系统</span></h2>
+        <p class="summary reveal">为肉牛养殖企业搭建 RAG + 业务 <span class="phrase">Agent 系统，</span>服务兽医、<span class="phrase">育肥</span>、财务等岗位。<span class="phrase">独立负责</span>需求、架构、开发、测试与交付。</p>
+        <p class="result reveal"><span>真实模型评测通过率 <b>98.3%</b></span> <i></i> <span>高风险问题拦截 <b>22/22</b></span></p>
+        <p class="confidential">项目保密，仅展示架构与设计决策，不展示公司代码、数据或系统截图。</p>
+        <details>
+          <summary id="cattle-toggle" aria-labelledby="cattle-toggle cattle-title"><span>查看案例</span><span>收起案例</span></summary>
+          <div class="notes">
+            <h3>背景与问题</h3>
+            <p>在海南君威投资有限公司担任 AI 应用开发实习生（远程）。系统覆盖疾病初筛、病例卡、单头牛查询、牛场汇报、财务问答 5 类场景。扫描版书籍存在表格错位、数字漏识别等问题，不同岗位可访问的数据也不同。</p>
+            <p class="stack">Django/DRF · Vue 3 · ChromaDB · Ollama · PostgreSQL · Redis · Celery · Docker</p>
+            <h3>关键设计决策</h3>
+            <ul>
+              <li>将扫描版书籍依次做 OCR、结构修复、切片、分类和入库。针对表格错位和数字漏识别增加质检规则。</li>
+              <li>用 ReAct + Skill 路由对接业务平台。先聚合 3 万+ 条牛只档案，再把统计结果交给模型，控制上下文长度，减少幻觉。</li>
+              <li>金额由程序计算，模型只解释，避免算错或编造财务数字。模型输出的数字如果无法在统计结果中找到，就删除整句。</li>
+              <li>财务数据按岗位三级授权，全程审计。按角色实时过滤检索来源，修复跨角色数据泄露问题。</li>
+              <li>将盲测纳入评测，避免“自己出题自己考”导致的过拟合。</li>
+            </ul>
+            <h3>评测与结果</h3>
+            <p>知识库扩充至 <b>444 份</b>资料，试点书籍有效入库率 <b>90%（132/146）</b>。预计算索引随安装包分发，新设备首次导入耗时由 15 分钟降至 1 分钟内。</p>
+            <p>建立 12 套近 400 条 Agentic/Skill 评测集，含 40 条盲测。真实模型评测整体通过率 <b>98.3%</b>。构建 19 类诱导问法的多岗位攻防题库，高风险问题拦截 <b>22/22</b>。编写 1400+ 项后端、180+ 项前端自动化测试。</p>
+            <h3>部署与交付</h3>
+            <p>用 Docker 部署 PostgreSQL、Redis、Celery 和 Nginx，用 Redis 并发闸门限流。通过 GitHub Actions 自动构建发布 Windows 桌面安装包。增量更新支持签名校验，无需重复下载 356MB 完整包。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="scene case reverse" id="report" data-label="行业研究报告" aria-labelledby="report-title">
+      <div class="stage" aria-hidden="true"><img class="still" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/stills/train.webp"></div>
+      <div class="copy">
+        <p class="eyebrow reveal">个人项目 <i></i> 2026.07 <span class="status">已开源</span></p>
+        <h2 id="report-title"><span class="reveal">多角色行业</span><span class="reveal"><em>研究报告</em> Agent</span></h2>
+        <p class="roles" lang="en">Planner <span aria-hidden="true">→</span> Researcher <span aria-hidden="true">→</span> Writer</p>
+        <p class="summary reveal">用 LangGraph 编排规划、研究和写作三个角色，<span class="phrase">接入网页搜索</span>、本地 RAG 和 MCP，生成带编号引用的报告。</p>
+        <p class="result reveal"><span>要点召回 <b>49.6%</b></span> <i></i> <span>引用忠实度 <b>99%</b></span></p>
+        <details>
+          <summary id="report-toggle" aria-labelledby="report-toggle report-title"><span>查看案例</span><span>收起案例</span></summary>
+          <div class="notes">
+            <h3>背景与问题</h3>
+            <p>生成行业研究报告，需要检索资料并标注引用。评测关注报告召回了多少要点、引用是否忠实，以及遇到不可回答的问题时能否拒答。</p>
+            <p class="stack">LangGraph · MCP · RAG · Ollama · SQLite</p>
+            <h3>关键设计决策</h3>
+            <p>将 Planner、Researcher、Writer 分开编排。消融实验显示，Planner 使事实题召回提高了 <b>11.8 个百分点</b>。</p>
+            <p>MCP 接入官方 SDK 的 stdio 客户端。为控制工具调用，Harness 设置调用预算，处理超时重试并拦截重复调用。运行中断后可按 run_id 从断点恢复。</p>
+            <h3>评测与结果</h3>
+            <p>自建 30 题评测集，使用本地模型和真实搜索，由异族模型担任裁判。要点召回 <b>49.6%</b>，引用忠实度 <b>99%</b>，不可回答题拒答 <b>5/5</b>。</p>
+            <p class="repo"><a href="https://github.com/liuyusheng-ai/langgraph-mcp-research-agent" rel="noopener noreferrer" target="_blank">GitHub 仓库 · langgraph-mcp-research-agent&nbsp;<span aria-hidden="true">↗</span></a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="scene case" id="sql" data-label="数据分析" aria-labelledby="sql-title">
+      <div class="stage" aria-hidden="true"><img class="still" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/stills/balance.webp"></div>
+      <div class="copy">
+        <p class="eyebrow reveal">个人项目 <i></i> 2026.07 <span class="status">已开源</span></p>
+        <h2 id="sql-title"><span class="reveal">自然语言数据分析</span><span class="reveal"><em>Text-to-SQL</em> Agent</span></h2>
+        <p class="summary reveal">将自然语言问题转为 SQL，<span class="phrase">通过安全校验后执行。</span>解释查询结果，并输出 Plotly 图表配置。</p>
+        <p class="result reveal"><span>执行准确率 <b>37.6%</b></span> <i></i> <span>对抗用例拦截 <b>52/52</b></span></p>
+        <details>
+          <summary id="sql-toggle" aria-labelledby="sql-toggle sql-title"><span>查看案例</span><span>收起案例</span></summary>
+          <div class="notes">
+            <h3>背景与问题</h3>
+            <p>从自然语言问题到结果解释，查询经过 6 个节点。生成的 SQL 可能被安全校验拦截，也可能执行报错。</p>
+            <p class="stack">LangGraph · FastAPI · SQLAlchemy · Plotly</p>
+            <h3>关键设计决策</h3>
+            <p>用问题理解、Schema 检索、SQL 生成、安全校验、执行、结果解释组织流程。关键词检索会漏选联表，消融评测显示准确率因此降低 4.7 个百分点，据此改用全量 Schema。</p>
+            <p>安全拦截或执行报错时，将上一次 SQL 带回生成节点自修复，设置重试上限。为限制查询权限，只允许单条 SELECT/WITH，使用只读连接，并限制行数和执行时间。</p>
+            <h3>评测与结果</h3>
+            <p>在 BIRD Mini-Dev 150 题分层子集上，本地 4B 模型（Qwen3.5）的执行准确率为 <b>37.6%</b>，自修复带来 <b>+2.7 个百分点</b>。</p>
+            <p>BIRD 500 条标准 SQL 误拦截 <b>0 条</b>。对抗用例扩充到 52 条时，发现 5 个 PostgreSQL 管理函数可绕过校验。修复后拦截 <b>52/52</b>。</p>
+            <p class="repo"><a href="https://github.com/liuyusheng-ai/langgraph-text-to-sql-agent" rel="noopener noreferrer" target="_blank">GitHub 仓库 · langgraph-text-to-sql-agent&nbsp;<span aria-hidden="true">↗</span></a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="scene case reverse" id="research" data-label="上市公司研究" aria-labelledby="research-title">
+      <div class="stage" aria-hidden="true"><img class="still" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/stills/blueprint.webp"></div>
+      <div class="copy">
+        <p class="eyebrow reveal">个人项目 <span class="status working">进行中</span></p>
+        <h2 id="research-title"><span class="reveal">多 Agent</span><span class="reveal"><em>上市公司</em>研究系统</span></h2>
+        <p class="summary reveal">计划由财报、新闻、行业和估值专家并行研究，<span class="phrase">经多空辩论</span>和数字溯源，生成带引用的报告。</p>
+        <p class="confidential">架构思路参考开源项目 TradingAgents，借助 Claude Code / Codex 编码。仅供研究，不构成投资建议。</p>
+        <details>
+          <summary id="research-toggle" aria-labelledby="research-toggle research-title"><span>查看计划</span><span>收起计划</span></summary>
+          <div class="notes">
+            <h3>背景与问题</h3>
+            <p>围绕上市公司研究，计划比较单 Agent 与多 Agent 的表现，考察多空辩论和数字溯源的作用。</p>
+            <p class="stack">LangGraph（Send 并行 · interrupt 人在回路）· Python · Pytest</p>
+            <h3>关键设计决策</h3>
+            <p>计划由 Orchestrator 拆解研究计划，请用户确认后再交给并行专家 Agent。多空辩论结束后，由 Verifier 追溯数字来源，Writer 生成带引用的报告。</p>
+            <ul>
+              <li>研究计划先交人确认，方向不对可以删减专家或取消。</li>
+              <li>四个专家各看一类资料，避免单 Agent 上下文有限时漏掉维度。</li>
+              <li>多空辩论要求双方都举证，避免结论一边倒。</li>
+              <li>Verifier 要求每个数字都能对上来源事实或按公式复算，模型改错的数字改回原句，编造的数字删除。</li>
+            </ul>
+            <h3>计划评测</h3>
+            <p>对比单 Agent 与多 Agent、有无辩论、有无 Verifier 的表现。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="scene profile" id="experience" data-label="经历与技能" aria-labelledby="experience-title">
+      <h2 id="experience-title" class="reveal">经历<em>与</em>技能</h2>
+      <div class="profile-grid">
+        <div class="history">
+          <article>
+            <p class="eyebrow">2026.04 – 2026.12</p>
+            <h3>海南君威投资有限公司</h3>
+            <p>AI 应用开发实习生（远程）</p>
+            <p>独立负责肉牛养殖智能辅助系统的需求、架构、开发、测试与交付。</p>
+          </article>
+          <article>
+            <p class="eyebrow">2026.05 – 2026.07</p>
+            <h3>北京国际大数据交易所</h3>
+            <p>数据挖掘实习生</p>
+            <p>用 Python 和 Scrapling 开发可复用的批量采集脚本，适配各省市大数据交易所的异构页面，采集并清洗 1 万+ 条数据产品记录。</p>
+            <p>完成跨来源字段映射、类型统一、去重及缺失值和异常值处理，以 Excel、CSV、数据库 3 种形式交付。</p>
+          </article>
+          <article>
+            <p class="eyebrow">2023.09 – 2027.06</p>
+            <h3>北京建筑大学</h3>
+            <p>智能科学与技术学院 · 人工智能 本科</p>
+            <p>专业前 10% · CET-4</p>
+            <details class="courses">
+              <summary>核心课程</summary>
+              <dl>
+                <dt>数据结构与算法综合实验</dt><dd>100</dd>
+                <dt>软件开发大型实验</dt><dd>100</dd>
+                <dt>离散数学</dt><dd>92.4</dd>
+                <dt>数据挖掘实践</dt><dd>91</dd>
+                <dt>人工智能基础</dt><dd>90.3</dd>
+              </dl>
+            </details>
+          </article>
+        </div>
+        <div class="skills">
+          <article>
+            <h3>大模型应用</h3>
+            <ul><li>RAG</li><li>向量 + BM25 混合检索</li><li>OCR 文档加工</li><li>Agent</li><li>LangGraph</li><li>ReAct</li><li>Tool Calling</li><li>MCP</li><li>Prompt / 上下文工程</li><li>输出护栏</li><li>Agentic Eval</li><li>Ollama 本地部署</li></ul>
+          </article>
+          <article>
+            <h3>后端与工程</h3>
+            <ul><li>Python</li><li>SQL</li><li>Django/DRF</li><li>FastAPI</li><li>SQLAlchemy</li><li>Celery/Redis</li><li>PostgreSQL</li><li>SSE</li><li>Vue 3</li><li>Docker/Nginx</li><li>GitHub Actions</li><li>Pytest</li></ul>
+            <p>熟练使用 Claude Code / Codex</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="scene contact" id="contact" data-label="联系我" aria-labelledby="contact-title">
+      <div class="stage" aria-hidden="true"><img class="still" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/stills/rain.webp"></div>
+      <div class="copy">
+        <p class="eyebrow reveal"><span class="signal"></span>刘雨生 <i></i> AI Agent / 大模型应用开发</p>
+        <h2 id="contact-title" class="reveal">联系<em>我</em></h2>
+        <div class="links">
+          <a href="mailto:liuyusheng_ai@163.com">邮箱 <small>liuyusheng_ai@163.com</small><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+          <a href="https://github.com/liuyusheng-ai" rel="noopener noreferrer" target="_blank">GitHub <small>github.com/liuyusheng-ai</small><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+          <a href="resume.pdf" download>下载简历 <small>PDF</small> <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+        </div>
+      </div>
+      <a href="#home" class="back">返回顶部 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+    </section>
+  </main>
+</body>
+</html>
